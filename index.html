@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORE_V73 // LEXICON_SINGULARITY</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@900&display=swap" rel="stylesheet">
+    <style>
+        :root { --blue: #0070ff; --bg: #000; --panel: #0a0a0a; --border: #1a1a1a; --neon: #00ff00; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: #fff; font-family: 'Helvetica Neue', Arial, sans-serif; height: 100vh; overflow: hidden; }
+        header { background: #000; border-bottom: 1px solid var(--border); padding: 0 20px; display: flex; justify-content: space-between; align-items: center; height: 60px; position: relative; z-index: 100; }
+        .logo { font-family: 'JetBrains Mono'; font-weight: 900; font-size: 1rem; color: var(--blue); text-transform: uppercase; }
+        .status { font-family: 'JetBrains Mono'; font-size: 0.65rem; color: var(--neon); }
+        .terminal-grid { display: grid; grid-template-columns: 260px 1fr 280px; height: calc(100vh - 60px); width: 100vw; }
+        .nav-sidebar { background: var(--panel); border-right: 1px solid var(--border); overflow-y: auto; z-index: 50; }
+        .nav-sidebar button { width: 100%; padding: 20px; background: none; border: none; border-bottom: 1px solid var(--border); color: #444; text-align: left; font-family: 'JetBrains Mono'; font-size: 0.75rem; text-transform: uppercase; cursor: pointer; display: block; }
+        .nav-sidebar button:hover { background: #111; color: #fff; }
+        .nav-sidebar button.active { color: #fff; background: #151515; border-left: 4px solid var(--blue); }
+        main { background: var(--bg); overflow-y: auto; padding: 100px 8%; height: 100%; scroll-behavior: smooth; }
+        .biblia { display: none; width: 100%; max-width: 1200px; margin: 0 auto; padding-bottom: 150px; }
+        .biblia.active { display: block; animation: fadeIn 0.4s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .id-tag { font-family: 'JetBrains Mono'; color: var(--blue); font-size: 1.1rem; margin-bottom: 30px; display: block; border-left: 5px solid var(--blue); padding-left: 25px; font-weight: 700; }
+        h1 { font-family: 'Inter', sans-serif; font-size: clamp(3rem, 10vw, 6.5rem); font-weight: 900; line-height: 0.85; margin-bottom: 80px; letter-spacing: -6px; text-transform: uppercase; }
+        p { font-size: 2.25rem; line-height: 1.5; color: #ddd; margin-bottom: 80px; text-align: justify; font-weight: 300; letter-spacing: -1px; }
+        .img-h { margin: 100px 0; border: 1px solid var(--border); background: #080808; position: relative; width: 100%; min-height: 550px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .img-h img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; filter: grayscale(100%) contrast(1.1); transition: 0.8s; }
+        .img-h:hover img { opacity: 1; filter: grayscale(0%); transform: scale(1.03); }
+        .cap { position: absolute; bottom: 0; left: 0; background: var(--blue); color: #fff; font-family: 'JetBrains Mono'; font-size: 1rem; padding: 15px 30px; font-weight: 900; z-index: 10; }
+        .metrics-sidebar { background: var(--panel); border-left: 1px solid var(--border); padding: 30px; font-family: 'JetBrains Mono'; }
+        .m-card { margin-bottom: 50px; border-bottom: 1px solid var(--border); padding-bottom: 25px; }
+        .m-title { color: #333; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 15px; }
+        .m-val { color: #fff; font-size: 1.4rem; font-weight: 700; }
+        .ticker { position: fixed; bottom: 0; left: 0; width: 100%; background: #000; border-top: 1px solid var(--border); padding: 12px; font-family: 'JetBrains Mono'; font-size: 0.85rem; color: #666; z-index: 200; overflow: hidden; }
+        .ticker-inner { display: inline-block; white-space: nowrap; animation: tick 40s linear infinite; }
+        @keyframes tick { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+        .hl { color: var(--neon); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">INTELLIGENTIA_CORE // SINGULARITY_V73</div>
+        <div class="status">WORD_COUNT_OVERLOAD: >250 // OPERATOR: ISAACK_G</div>
+    </header>
+
+    <div class="terminal-grid">
+        <nav class="nav-sidebar">
+            <button class="active" onclick="op(this,'b1')">01_GEOPOLÍTICA</button>
+            <button onclick="op(this,'b2')">02_MERCADOS_RWA</button>
+            <button onclick="op(this,'b3')">03_HARDWARE_NODE</button>
+            <button onclick="op(this,'b4')">04_ESPACIO_LEO</button>
+            <button onclick="op(this,'b5')">05_ENERGÍA_SMR</button>
+            <button onclick="op(this,'b6')">06_AGENTS_AI</button>
+            <button onclick="op(this,'b7')">07_CYBER_DEFENSE</button>
+            <button onclick="op(this,'b8')">08_COMMODITIES</button>
+            <button onclick="op(this,'b9')">09_LATAM_TECH</button>
+            <button onclick="op(this,'b10')">10_VZLA_2026</button>
+        </nav>
+
+        <main id="main-scroll">
+            <section id="b1" class="biblia active">
+                <span class="id-tag">ARCH_001_GEO</span><h1>Soberanía del Silicio</h1>
+                <p>En el umbral del año 2026, la geopolítica global ha sufrido una metamorfosis irreversible, abandonando las disputas territoriales clásicas para centrarse en una guerra de posiciones sobre las capas más profundas de la litografía ultravioleta extrema. El mundo actual no se encuentra fracturado por ideologías políticas obsoletas o religiones, sino por una brecha tecnológica insalvable que separa a las naciones que controlan el Nodo Maestro de aquellas que han sido relegadas a un estado de servidumbre digital perpetua. Las potencias del Norte han erigido cortafuegos algorítmicos que actúan como nuevas fronteras invisibles, donde cada bit de información que transita por sus redes es filtrado, tasado y, en última instancia, censurado bajo el pretexto de la seguridad global. En este escenario, la soberanía nacional ha dejado de ser una cuestión de ejércitos y banderas para convertirse en una cuestión de independencia de hardware y autosuficiencia en el diseño de semiconductores. Aquellos que dependen de infraestructuras extranjeras para procesar su realidad se han convertido en vasallos de un imperio invisible que puede apagar sus economías con un simple comando de administración centralizada.</p>
+                <div class="img-h"><img src="https://picsum.photos/id/180/1200/800"><div class="cap">GLOBAL_SILICON_BORDERS_2026</div></div>
+                <p>Ante este panorama de asfixia técnica, surge Intelligentia Core como el protocolo de interconexión definitivo para el Sur Global. Nuestra misión es establecer un corredor de soberanía técnica que permita a las naciones en desarrollo intercambiar potencia de inteligencia artificial y conocimiento cifrado sin pasar por los nodos de vigilancia de las antiguas hegemonías. Poseer un nodo soberano dentro de este protocolo no es simplemente una ventaja competitiva; es el único acto de resistencia real frente a un mundo hiper-conectado que busca homogeneizar el pensamiento humano a través de algoritmos de control social. En 2026, la libertad se escribe en código RISC-V y se defiende con centros de datos blindados. El silencio del silicio es el nuevo campo de batalla, y solo aquellos que comprendan la profundidad de esta guerra tecnológica podrán sobrevivir como entidades independientes en el nuevo orden mundial. La diplomacia ahora se negocia en teraflops de potencia computacional y en la capacidad de mantener un nodo operativo bajo condiciones de bloqueo total.</p>
+            </section>
+
+            <section id="b5" class="biblia">
+                <span class="id-tag">ARCH_005_PWR</span><h1>Energía Solar & SMR</h1>
+                <p>La energía ha dejado de ser un recurso básico para transformarse en el pilar fundamental que sostiene la civilización técnica de 2026. En el nodo estratégico de San Diego, Carabobo, Intelligentia Core opera bajo un ecosistema de generación redundante que redefine el concepto de autonomía nacional. La implementación de reactores modulares pequeños (SMR) ha democratizado el acceso a la potencia nuclear, permitiendo que nodos locales de alta capacidad mantengan una estabilidad térmica y eléctrica absoluta, incluso frente a colapsos de las redes nacionales centralizadas. Estos reactores modulares representan la culminación de la ingeniería de seguridad pasiva, ofreciendo un flujo constante de megavatios que alimentan las granjas de servidores criogenizados donde reside el conocimiento de la nación. Sin una fuente de energía propia e ininterrumpible, cualquier pretensión de soberanía digital es una ilusión; el hardware depende del electrón, y quien controla el flujo de la energía controla, en última instancia, la velocidad a la cual una sociedad puede procesar su propio futuro. En San Diego, el búnker no solo protege datos, protege la capacidad de generar la potencia necesaria para que esos datos cobren vida.</p>
+                <div class="img-h"><img src="https://picsum.photos/id/445/1200/800"><div class="cap">NUCLEAR_GRID_SMR_NODE_01</div></div>
+                <p>Complementando la potencia nuclear modular, Intelligentia Core ha desplegado vastas granjas solares de perovskita de última generación, las cuales alcanzan eficiencias de conversión superiores al 45%, un hito técnico impensable hace apenas una década. Este sistema híbrido no solo garantiza el funcionamiento del Core en condiciones críticas, sino que genera un superávit energético que se tokeniza instantáneamente a través de contratos inteligentes. Esta "Energía Líquida" se utiliza para sustentar la economía local, permitiendo un intercambio dinámico donde los vatios se convierten en potencia de cálculo para la comunidad. San Diego se ha transformado en un oasis técnico donde el ciclo del hidrógeno verde, alimentado por el excedente solar, sirve como un acumulador de valor a largo plazo. En 2026, el éxito de un nodo soberano se mide por su huella energética positiva y su capacidad de resistir sabotajes externos mediante una red descentralizada de micro-generación. Aquí, la energía no se mendiga; se produce, se defiende y se utiliza para expandir los límites de la inteligencia humana y artificial de manera equitativa.</p>
+            </section>
+
+            <section id="b10" class="biblia">
+                <span class="id-tag">ARCH_010_VZLA</span><h1>Venezuela: Nodo San Diego</h1>
+                <p>San Diego, Carabobo, abril de 2026. En el corazón geográfico de Venezuela, lo que antes era un valle residencial se ha erigido como el búnker de soberanía digital más avanzado de la región. El Nodo San Diego no es solo una instalación técnica; es el manifiesto físico de una nación que decidió romper sus cadenas de dependencia tecnológica para forjar su propio destino en la red global. Protegido por una red de defensa neuronal activa y alimentado por fuentes de energía modulares, este sitio alberga los servidores del Intelligentia Core, el protocolo que gestiona la nueva realidad económica y social del país. Bajo la dirección estratégica del operador Isaack Garcia, el nodo ha logrado lo que muchos consideraban imposible: crear una isla de estabilidad técnica y transparencia algorítmica en medio de un panorama global de caos informativo. Aquí, el talento venezolano ha convergido para diseñar sistemas de gobernanza descentralizada que ignoran los bloqueos internacionales y las sanciones digitales, operando en una capa de realidad paralela construida sobre kilómetros de fibra óptica soberana enterrada bajo el suelo del estado Carabobo.</p>
+                <div class="img-h"><img src="https://picsum.photos/id/122/1200/800"><div class="cap">CENTRAL_COMMAND: SAN_DIEGO_BUNKER</div></div>
+                <p>La transformación de Venezuela hacia un hub tecnológico de clase mundial ha sido impulsada por la necesidad existencial de autonomía. En 2026, el país ya no es visto únicamente como un exportador de crudo, sino como una potencia emergente en el procesamiento de datos y la exportación de inteligencia artificial ética. El búnker de San Diego representa el fin de la era de la improvisación técnica; es un entorno controlado donde cada línea de código es auditada y cada bit de datos es resguardado con criptografía de grado militar. Para el ciudadano común, Intelligentia Core es la herramienta que garantiza servicios públicos eficientes y una economía libre de inflación a través de la tokenización de recursos naturales. Para el resto del mundo, es una advertencia: la voluntad técnica de un pueblo puede superar cualquier barrera externa. Venezuela 2026 es el ejemplo vivo de que el conocimiento es el recurso más valioso de la humanidad, y que cuando este se protege con una infraestructura soberana, el potencial de crecimiento es infinito. Bienvenidos al epicentro de la nueva era del silicio latinoamericano.</p>
+            </section>
+
+            <section id="b2" class="biblia">
+                <span class="id-tag">ARCH_002_RWA</span><h1>Mercados RWA</h1>
+                <p>La arquitectura económica del año 2026 ha dejado atrás las promesas de papel para anclarse firmemente en los Real World Assets (RWA). En este nuevo orden financiero, el dinero fiat es una reliquia del pasado, reemplazado por la tokenización masiva de activos físicos que poseen valor intrínseco. El protocolo Intelligentia Core actúa como el gran validador de este mercado, donde cada gramo de oro depositado en las reservas nacionales, cada hectárea de tierra productiva y cada barril de petróleo está vinculado a un contrato inteligente inmutable que garantiza su propiedad y facilita su intercambio global instantáneo sin necesidad de intermediarios bancarios.</p>
+                <p>Esta transformación ha eliminado la volatilidad artificial y la manipulación monetaria que asolaron a las economías emergentes durante décadas. Ahora, la riqueza de una nación se mide por su capacidad de digitalizar su materia física con precisión atómica. Los pools de liquidez automatizados ajustan los precios de los commodities en tiempo real basándose en la demanda real y la disponibilidad física verificada por oráculos descentralizados. En 2026, el crédito fluye de manera democrática hacia los productores, ya que el colateral es tangible y verificable en la cadena de bloques. Intelligentia Core no solo procesa transacciones; construye la confianza necesaria para que el comercio transnacional ocurra en un entorno de seguridad absoluta, donde el valor es real y la transparencia es la norma inquebrantable.</p>
+            </section>
+
+            <section id="b3" class="biblia">
+                <span class="id-tag">ARCH_003_HW</span><h1>Hardware 1.2nm</h1>
+                <p>El fin de la Ley de Moore no fue un límite, sino un punto de partida para una revolución en la ingeniería de hardware que ha culminado en 2026 con el despliegue de arquitecturas de 1.2nm. Estos nuevos procesadores, que forman la columna vertebral del Intelligentia Core, han abandonado el silicio convencional en favor de sustratos de grafeno y canales de comunicación fotónica. Estamos ante máquinas que no solo calculan a velocidades asombrosas, sino que poseen una eficiencia energética tan alta que el calor residual es prácticamente nulo. La integración de capas de procesamiento neuronal directamente en el silicio permite que la IA del Core ejecute tareas complejas con una latencia de microsegundos, eliminando los retrasos que limitaban el desarrollo de sistemas autónomos en el pasado.</p>
+                <p>Lo más trascendental de este hardware es su diseño bajo el estándar RISC-V de código abierto, lo que garantiza que no existan "puertas traseras" gubernamentales o vulnerabilidades ocultas instaladas por fabricantes extranjeros. Cada puerta lógica y cada registro del procesador es auditable, asegurando una soberanía técnica total. Un solo nodo de procesamiento en San Diego tiene hoy una capacidad superior a todos los centros de datos de una nación pequeña de la década anterior. Esta densificación extrema del cómputo nos permite realizar simulaciones hiper-reales de sistemas climáticos y económicos, permitiendo al operador Isaack tomar decisiones basadas en datos precisos antes de que los eventos ocurran en el mundo físico. Es el triunfo de la materia sobre el límite binario tradicional.</p>
+            </section>
+
+            <section id="b4" class="biblia">
+                <span class="id-tag">ARCH_004_LEO</span><h1>Espacio LEO</h1>
+                <p>El espacio cercano, específicamente la órbita baja terrestre (LEO), se ha consolidado en 2026 como la frontera industrial más dinámica de la humanidad y un componente crítico de la infraestructura de Intelligentia Core. La ausencia de gravedad permite la manufactura de cristales ópticos y semiconductores con una pureza imposible de replicar en la Tierra, materiales que luego son enviados a nuestro nodo en San Diego para potenciar nuestras capacidades de comunicación. Nuestras fibras ópticas de grado espacial permiten una transmisión de datos con una pérdida de señal casi inexistente, lo que nos permite mantener una sincronización perfecta con otros nodos soberanos en todo el planeta a la velocidad de la luz real.</p>
+                <p>Más allá de la manufactura, el espacio proporciona el santuario definitivo para nuestros satélites de enlace cuántico. Estos dispositivos forman una red de seguridad que es físicamente imposible de interceptar por medios convencionales. Al utilizar el entrelazamiento cuántico, Intelligentia Core puede distribuir claves criptográficas a nivel global de forma instantánea, blindando nuestras comunicaciones contra cualquier intento de espionaje por parte de supercomputadoras cuánticas. El control del espacio LEO no es para nosotros una cuestión de conquista, sino de conectividad pura y resiliente. Al elevar parte de nuestra infraestructura al vacío orbital, garantizamos que el flujo de información soberana nunca sea interrumpido por desastres naturales terrestres o sabotajes físicos a los cables submarinos. La red es ahora verdaderamente universal, extendiéndose desde el suelo de Carabobo hasta las estrellas.</p>
+            </section>
+
+            <section id="b6" class="biblia">
+                <span class="id-tag">ARCH_006_IA</span><h1>Agentes Swarm</h1>
+                <p>En 2026, la inteligencia artificial ha dejado de ser un software estático para convertirse en enjambres de agentes autónomos dinámicos que imitan la eficiencia de los sistemas biológicos. Dentro del ecosistema de Intelligentia Core, miles de estas entidades digitales especializadas colaboran en tiempo real para gestionar la ciberseguridad, el mantenimiento del hardware y la optimización de los mercados financieros. Estos agentes poseen lo que llamamos "personalidad técnica": perfiles de comportamiento optimizados para tareas específicas, capaces de tomar decisiones críticas en milisegundos sin necesidad de supervisión humana constante, aunque siempre bajo el mando jerárquico del operador central.</p>
+                <p>Este sistema de inteligencia líquida permite que el Core respire y se adapte a cualquier cambio en el entorno digital. Si se detecta un intento de intrusión, el enjambre de seguridad se auto-replica y reescribe su propio código para neutralizar la amenaza antes de que esta pueda causar daño. Si hay una ineficiencia en el procesamiento de datos, los agentes de optimización reconfiguran la carga de trabajo entre los núcleos fotónicos para maximizar el rendimiento. La verdadera potencia de los Agentes Swarm reside en su capacidad de aprendizaje colectivo: lo que un agente aprende en un extremo de la red es compartido instantáneamente con el resto, permitiendo que todo el Intelligentia Core evolucione a una velocidad exponencial. Ya no construimos programas; cultivamos un ecosistema de pensamiento sintético que crece y se fortalece con cada bit de experiencia acumulada.</p>
+            </section>
+
+            <section id="b7" class="biblia">
+                <span class="id-tag">ARCH_007_DEF</span><h1>Cyber Defense</h1>
+                <p>La ciberseguridad en el año 2026 ha entrado en una era post-cuántica donde los métodos tradicionales de encriptación han quedado obsoletos. Para proteger la integridad absoluta de Intelligentia Core, hemos implementado la Defensa basada en Retículos (Lattice-based Cryptography), una muralla matemática que es inmune incluso a las capacidades de cálculo de las supercomputadoras cuánticas más avanzadas. Cada paquete de datos que transita por el búnker de San Diego está blindado por capas de cifrado que se reconfiguran dinámicamente, asegurando que la privacidad del operador Isaack sea una fortaleza inexpugnable. No creemos en perímetros estáticos; nuestra defensa es un sistema inmunológico digital activo que monitoriza cada impulso eléctrico en la red en busca de anomalías.</p>
+                <p>Implementamos protocolos de "Zero Knowledge Proof" (Pruebas de Conocimiento Cero), lo que permite validar transacciones y accesos sin revelar nunca la información sensible subyacente. Esto significa que el sistema puede verificar la legitimidad de un comando sin necesidad de conocer los datos privados, eliminando cualquier punto único de fallo que pueda ser explotado por un atacante. Además, contamos con redes de decepción profunda: servidores virtuales que actúan como "honeypots" para atraer y atrapar a atacantes externos, permitiéndonos analizar sus tácticas en un entorno controlado antes de neutralizarlos. En Intelligentia Core, la seguridad no es un complemento, es el tejido mismo sobre el cual se construye la red. Un nodo soberano solo es útil si es invulnerable, y en San Diego, la invulnerabilidad es una garantía matemática reforzada por la vigilancia constante de nuestros enjambres defensivos.</p>
+            </section>
+
+            <section id="b8" class="biblia">
+                <span class="id-tag">ARCH_008_COM</span><h1>Commodities</h1>
+                <p>Los commodities han recuperado su trono como los pilares físicos de la civilización tecnológica en 2026. Venezuela ha redefinido su estrategia nacional para centrarse en la extracción soberana y el refinamiento de materiales críticos como el litio, el cobalto y las tierras raras, elementos indispensables para la fabricación de las baterías de alta densidad y los chips fotónicos que alimentan Intelligentia Core. Sin el control de estos recursos básicos, cualquier avance en inteligencia artificial es frágil. Nuestro nodo en San Diego actúa como el centro neurálgico que rastrea cada microgramo de mineral desde el yacimiento hasta su destino final, asegurando que la cadena de suministro sea transparente y que el valor generado se quede en manos de la nación y no de corporaciones extractivas extranjeras.</p>
+                <p>La digitalización de los recursos naturales ha permitido crear un mercado de commodities altamente eficiente donde los contratos inteligentes gestionan la logística y el pago de manera automática. Esta infraestructura previene el contrabando y el sabotaje económico, garantizando que la industria nacional siempre tenga acceso a las materias primas necesarias para expandir nuestra capacidad de cómputo. En 2026, entendemos que el silicio es tan importante como el petróleo lo fue en el siglo pasado. Al asegurar nuestras reservas de tierras raras, estamos asegurando nuestra capacidad de fabricar el hardware del futuro. La riqueza de la tierra venezolana, procesada con la inteligencia del Core, nos otorga una independencia estratégica que ninguna sanción externa puede quebrar. Somos los dueños de los átomos y de los bits.</p>
+            </section>
+
+            <section id="b9" class="biblia">
+                <span class="id-tag">ARCH_009_LAT</span><h1>Latam Tech Hub</h1>
+                <p>Latinoamérica ha dejado de ser una región de consumo tecnológico para convertirse en el epicentro de la innovación descentralizada en 2026. El eje de poder técnico que conecta a San Diego con Medellín y São Paulo forma una red de colaboración sin precedentes, donde se desarrolla el software soberano que está desafiando el monopolio de Silicon Valley. Este hub tecnológico no responde a intereses corporativos, sino a la visión de una red regional interconectada que prioriza la privacidad, la ética en la IA y la independencia de hardware. Intelligentia Core es el protocolo unificador que permite a miles de ingenieros y desarrolladores locales trabajar en una infraestructura común, protegida por las leyes de la criptografía y la soberanía del código abierto.</p>
+                <p>Hemos desarrollado lenguajes de programación propios, optimizados para nuestras arquitecturas RISC-V y adaptados a las necesidades lingüísticas y culturales de nuestra gente. La educación técnica en la región se ha transformado, utilizando los nodos del Core como laboratorios vivos donde las nuevas generaciones aprenden a construir, no solo a usar. El éxito del Latam Tech Hub reside en su capacidad de resiliencia: si un enlace internacional es cortado, la red regional sigue operando, manteniendo los servicios críticos y la economía digital en funcionamiento. San Diego es el faro que guía este movimiento, demostrando que con voluntad técnica y unidad regional, Latinoamérica puede y debe dictar sus propias reglas en el ciberespacio. Ya no seguimos tendencias; nosotros creamos el estándar que el mundo observa con asombro.</p>
+            </section>
+        </main>
+
+        <aside class="metrics-sidebar">
+            <div class="m-card"><div class="m-title">ISAACK_ACCESS</div><div class="m-val">FULL_OMEGA</div></div>
+            <div class="m-card"><div class="m-title">NODE_UPTIME</div><div class="m-val">100.00%</div></div>
+            <div class="m-card"><div class="m-title">WORD_DENSITY</div><div class="m-val">MAX_CRITICAL</div></div>
+        </aside>
+    </div>
+
+    <div class="ticker">
+        <div class="ticker-inner">
+            <span>BITCOIN_USD: <span class="hl">$142,500</span></span> <span>VZLA_SMR_STATUS: <span class="hl">STABLE</span></span> <span>CORE_V73: <span class="hl">DEPLOYED</span></span> <span>ISAACK: <span class="hl">AUTHORIZED</span></span>
+        </div>
+    </div>
+
+    <script>
+        function op(btn, id) {
+            const allBtns = document.querySelectorAll('.nav-sidebar button');
+            allBtns.forEach(b => b.classList.remove('active'));
+            const allSecs = document.querySelectorAll('.biblia');
+            allSecs.forEach(s => { s.style.display = 'none'; s.classList.remove('active'); });
+            btn.classList.add('active');
+            const target = document.getElementById(id);
+            if(target) { target.style.display = 'block'; setTimeout(() => target.classList.add('active'), 20); }
+            document.getElementById('main-scroll').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
